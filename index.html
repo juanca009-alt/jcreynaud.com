@@ -1,0 +1,619 @@
+<title>Juan Carlos Herrera</title><link rel="artifact-thumbnail" href="thumb.jpg">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* JC Reynaud · Showtime: ébano de fondo, medianoche en superficies, marfil para texto, oro solo en lo que importa. */
+:root{
+  --bg:#0E0D16; --surface:#1F1B36; --line:rgba(238,237,232,.12);
+  --fg:#EEEDE8; --mute:#ABA8BC;
+  --gold:#D2AE4A; --violet:#5A4FB0;
+  --font:"Jost","Futura PT","Futura","Avenir Next",system-ui,sans-serif;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{background:var(--bg)}
+body{position:relative;overflow-x:clip}
+body::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:
+  radial-gradient(ellipse 900px 720px at 18% 420px,rgba(90,79,176,.40),transparent 70%),
+  radial-gradient(ellipse 800px 700px at 92% 180px,rgba(31,27,54,.95),transparent 70%),
+  radial-gradient(ellipse 760px 900px at 100% 14%,rgba(90,79,176,.26),transparent 70%),
+  radial-gradient(ellipse 820px 900px at 0% 26%,rgba(90,79,176,.22),transparent 70%),
+  radial-gradient(ellipse 700px 800px at 70% 34%,rgba(210,174,74,.045),transparent 70%),
+  radial-gradient(ellipse 820px 900px at 100% 42%,rgba(90,79,176,.24),transparent 70%),
+  radial-gradient(ellipse 820px 900px at 0% 55%,rgba(90,79,176,.22),transparent 70%),
+  radial-gradient(ellipse 760px 900px at 95% 68%,rgba(90,79,176,.24),transparent 70%),
+  radial-gradient(ellipse 700px 800px at 30% 78%,rgba(31,27,54,.9),transparent 70%),
+  radial-gradient(ellipse 980px 800px at 20% 94%,rgba(90,79,176,.42),transparent 70%),
+  radial-gradient(ellipse 600px 500px at 85% 98%,rgba(210,174,74,.06),transparent 70%)}
+body{background:transparent;color:var(--fg);font-family:var(--font);font-weight:400;font-size:17px;line-height:1.55;margin:0;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1120px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:var(--font);font-weight:700;letter-spacing:0;margin:0;text-wrap:balance}
+p{margin:0}
+a{color:var(--gold)}
+.label{font-size:12px;font-weight:500;letter-spacing:.3em;text-transform:uppercase;color:var(--mute)}
+.gold{color:var(--gold)}
+
+/* hero */
+.hero{margin-top:calc(-1 * env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 28px);padding-bottom:72px}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:56px}
+.topbar img{height:34px;width:auto;display:block}
+.hero .grid{display:grid;grid-template-columns:1.05fr 1fr;gap:48px;align-items:center}
+.who{display:flex;align-items:center;gap:14px;margin-bottom:26px}
+.who img{width:56px;height:56px;border-radius:50%;border:2px solid var(--gold)}
+.who .n{font-weight:500;font-size:17px}
+.hero h1{font-size:clamp(42px,6.4vw,78px);line-height:.92;font-weight:800;text-transform:uppercase}
+.hero .lead{font-size:clamp(18px,2vw,21px);font-weight:300;color:var(--mute);margin-top:24px;max-width:30em}
+.hero .lead b{color:var(--fg);font-weight:500}
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px}
+.pills span{font-size:14px;border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:6px 14px}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px;align-items:center}
+.btn{font-family:var(--font);font-size:15px;font-weight:600;letter-spacing:.02em;background:var(--gold);color:var(--bg);border:0;border-radius:999px;padding:12px 22px;cursor:pointer;text-decoration:none}
+.btn.ghost{background:transparent;color:var(--fg);border:1px solid var(--line);font-weight:500}
+.btn:focus-visible,video:focus-visible,a:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.stack{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;align-items:end}
+.stack video{width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:18px;background:var(--surface);box-shadow:0 30px 60px rgba(0,0,0,.55)}
+.stack video:nth-child(2){transform:translateY(-28px)}
+
+/* chapters */
+section.brand{padding-block:76px}
+.rotulo{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:14px}
+.rotulo .num{font-size:13px;font-weight:600;letter-spacing:.3em;color:var(--gold)}
+.rule{height:1px;background:var(--gold);opacity:.55;width:72px;margin-bottom:28px}
+.head{display:grid;grid-template-columns:1fr 1.2fr;gap:40px;align-items:end;margin-bottom:34px}
+.head h2{font-size:clamp(32px,4.4vw,52px);line-height:1}
+.role{font-size:12px;font-weight:600;letter-spacing:.3em;text-transform:uppercase;color:var(--gold)}
+.role.part{color:var(--fg)}
+.head p{color:var(--mute);font-weight:300;max-width:36em}
+.head p b{color:var(--fg);font-weight:500}
+.reels{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:16px}
+figure{margin:0;display:flex;flex-direction:column;gap:10px;min-width:0}
+figure video,figure img{width:100%;border-radius:14px;background:var(--surface);display:block}
+figure video{aspect-ratio:9/16;object-fit:cover}
+figcaption{display:flex;justify-content:space-between;gap:10px;font-size:14px;color:var(--fg)}
+figcaption .label{white-space:nowrap;letter-spacing:.18em;font-size:11px}
+.stills{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:16px;margin-top:16px}
+.stills img{aspect-ratio:4/5;object-fit:cover}
+.wide{grid-column:span 2}
+.wide img{aspect-ratio:auto}
+.hl{margin-top:30px;font-size:clamp(20px,2.4vw,26px);font-weight:500;color:var(--fg);max-width:34em;line-height:1.3}
+.hl .cifra{display:block;font-size:clamp(56px,8vw,96px);font-weight:800;color:var(--gold);line-height:1;margin-bottom:6px}
+
+/* events + experience */
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:40px}
+.list{display:grid;gap:0}
+.item{padding-block:16px;border-bottom:1px solid var(--line);display:grid;grid-template-columns:130px 1fr;gap:16px}
+.item:last-child{border-bottom:0}
+.item b{font-weight:600;font-size:19px;display:block}
+.item p{color:var(--mute);font-weight:300;font-size:15px}
+.item .label{letter-spacing:.18em;font-size:11px;padding-top:4px}
+.tools{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.tools span{font-size:14px;border:1px solid var(--line);border-radius:999px;padding:5px 12px}
+.tools span.k{border-color:var(--gold);color:var(--gold);font-weight:500}
+footer{padding-block:88px 96px}
+footer .mono{width:64px;height:64px;display:block;margin-bottom:26px}
+footer h2{font-size:clamp(38px,6vw,72px);line-height:.95;font-weight:800;text-transform:uppercase}
+.firma{margin-top:22px;font-weight:300;font-size:20px}
+.contact{display:flex;flex-wrap:wrap;gap:14px 28px;margin-top:26px;font-size:19px;font-weight:300}
+.contact div{display:flex;flex-direction:column;gap:4px}
+.contact span:last-child{user-select:all}
+
+@media (max-width:820px){
+  figcaption{flex-direction:column;gap:2px}
+  .hero .grid,.head,.grid2{grid-template-columns:1fr}
+  .topbar{margin-bottom:36px}.topbar img{height:28px}.topbar .label{display:none}
+  .hero{padding-bottom:44px}
+  .stack{max-width:460px}
+  .reels,.stills{grid-template-columns:repeat(2,1fr)}
+  .wide{grid-column:span 2}
+  .item{grid-template-columns:1fr;gap:4px}
+}
+@media (prefers-reduced-motion:reduce){.stack video:nth-child(2){transform:none}}
+
+/* v9 · cada marca entra con sus propios colores; el rótulo dorado de JC guía el recorrido */
+.chap{padding-block:clamp(72px,9vw,120px);position:relative}
+.chap h2{font-size:clamp(44px,7.2vw,104px);line-height:.9;font-weight:800;letter-spacing:-.01em}
+.chap .rotulo{margin-bottom:18px}
+.chap .rotulo .num{font-size:14px}
+.chap .rotulo .label{color:inherit;opacity:.72}
+.intro{font-size:clamp(18px,1.6vw,20px);font-weight:300;line-height:1.55;max-width:34em}
+.intro b{font-weight:600}
+.cap{display:flex;justify-content:space-between;gap:10px;font-size:15px;font-weight:500;margin-top:10px}
+.cap span{font-size:12px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;opacity:.65;white-space:nowrap}
+.fig{margin:0;min-width:0}
+.fig video,.fig img{width:100%;display:block;border-radius:16px}
+.fig video{aspect-ratio:9/16;object-fit:cover;background:#000}
+.fig img.r45{aspect-ratio:4/5;object-fit:cover}
+.fig img.r916{aspect-ratio:9/16;object-fit:cover}
+.lbl{font-size:13px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;margin:clamp(48px,6vw,72px) 0 18px;display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
+.lbl em{font-style:normal;font-weight:400;letter-spacing:0;text-transform:none;font-size:15px;opacity:.7}
+
+/* carrusel: se muestra como se publica, lámina por lámina, deslizable */
+.strip{display:grid;grid-auto-flow:column;grid-auto-columns:clamp(220px,27%,330px);gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:14px;scrollbar-width:thin;overscroll-behavior-x:contain}
+.strip img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:12px;scroll-snap-align:start;display:block}
+.strip:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
+
+/* 00 · quién soy */
+.about{padding-block:clamp(64px,8vw,110px) clamp(56px,7vw,90px)}
+.about-top{display:grid;grid-template-columns:1.35fr 1fr;gap:clamp(32px,5vw,72px);align-items:start}
+.about h2{font-size:clamp(34px,4.6vw,62px);line-height:1.02;font-weight:700}
+.about h2 .gold{font-weight:800}
+.about-side{display:flex;flex-direction:column;gap:20px;padding-top:10px}
+.about-side p{font-size:18px;font-weight:300;line-height:1.6}
+.about-side p b{font-weight:600}
+.facts{display:flex;flex-wrap:wrap;gap:8px}
+.facts span{font-size:14px;border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:6px 14px}
+.does{list-style:none;margin:clamp(48px,6vw,80px) 0 0;padding:0;counter-reset:d}
+.does li{display:grid;grid-template-columns:72px minmax(0,1.1fr) minmax(0,1fr);gap:24px;align-items:baseline;padding:26px 0;border-top:1px solid var(--line)}
+.does li:last-child{border-bottom:1px solid var(--line)}
+.does .n{font-size:14px;font-weight:600;letter-spacing:.3em;color:var(--gold)}
+.does b{font-size:clamp(26px,3.4vw,44px);font-weight:700;line-height:1}
+.does p{color:var(--mute);font-weight:300;font-size:17px}
+.does li.small b{font-size:clamp(20px,2.2vw,28px);font-weight:500}
+
+/* 01 · GMC: azul eléctrico de su feed */
+.gmc{background:#050B2A;color:#fff;overflow:hidden}
+.gmc::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 60% 50% at 85% 10%,rgba(37,99,255,.35),transparent 70%),radial-gradient(ellipse 50% 40% at 5% 95%,rgba(37,99,255,.22),transparent 70%)}
+.gmc .wrap{position:relative}
+.gmc .rotulo .num{color:#5B8CFF}
+.gmc-top{display:grid;grid-template-columns:1fr minmax(0,420px);gap:clamp(32px,6vw,90px);align-items:end}
+.gmc-top .intro{margin-top:28px;color:rgba(255,255,255,.86)}
+.gmc-row{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:clamp(40px,5vw,64px);align-items:start}
+.ig-card{display:block;position:relative;color:#fff;text-decoration:none;border-radius:16px;overflow:hidden}
+.ig-card img{aspect-ratio:9/16;object-fit:cover;filter:brightness(.62)}
+.ig-card .play{position:absolute;inset:auto 16px 16px 16px;display:flex;align-items:center;gap:12px;font-weight:600;font-size:15px}
+.ig-card .play i{width:46px;height:46px;border-radius:50%;background:#fff;display:grid;place-items:center;flex:none}
+.ig-card .play i::after{content:"";border-left:13px solid #050B2A;border-top:8px solid transparent;border-bottom:8px solid transparent;margin-left:3px}
+.ig-card:hover img{filter:brightness(.75)}
+.gmc-arts{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,360px);gap:18px;align-items:start}
+
+/* 02 · MC Solar: el amarillo del sol como acento */
+.mcs{--y:#F5B819}
+.mcs .rotulo .num{color:var(--y)}
+.mcs-top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,5vw,72px);align-items:end;margin-bottom:clamp(36px,5vw,56px)}
+.mcs-top .intro{color:var(--mute)}.mcs-top .intro b{color:var(--fg)}
+.mcs-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) minmax(0,1.15fr);gap:16px;align-items:start}
+.mcs-row .fig:last-child img{aspect-ratio:4/5;object-fit:cover}
+.mcs-row .fig:last-child{align-self:center}
+.sheet{display:grid;grid-template-columns:repeat(7,1fr);gap:8px}
+.sheet img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:8px;display:block}
+.desk{background:#0B1426;border:1px solid rgba(245,184,25,.18);border-radius:22px;padding:clamp(18px,3vw,36px);display:grid;grid-template-columns:repeat(12,1fr);gap:18px;align-items:center}
+.desk .bx{grid-column:span 6}
+.desk .cards{grid-column:span 9;display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.desk .cards img,.desk .bx img{border-radius:8px;box-shadow:0 18px 40px rgba(0,0,0,.45)}
+.desk .stk{grid-column:span 3;justify-self:center;max-width:190px}
+.desk .stk img{border-radius:10px}
+
+/* 03 · Hielo Ártico: el hielo, claro y frío */
+.ha{background:#E9F2F9;color:#1C3C65}
+.ha .rotulo .num{color:#1898F9}
+.ha-top{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,4vw,60px);align-items:center}
+.ha-top .intro{margin-top:24px}
+.ha-arti{position:relative;background:#1898F9;border-radius:28px;padding:30px 24px 0;display:grid;place-items:end center;min-height:100%;overflow:hidden}
+.ha-arti .ha-logo{position:absolute;top:26px;left:28px;width:150px;height:auto}
+.ha-arti>img.arti{width:min(78%,360px);height:auto;display:block;margin-top:56px;filter:drop-shadow(0 24px 30px rgba(14,30,60,.35))}
+.ha-arts{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:clamp(44px,5vw,64px);align-items:start}
+.ha-arts .fig img{aspect-ratio:4/5;object-fit:cover;object-position:top;box-shadow:0 20px 40px rgba(28,60,101,.18)}
+.ha-reels{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;max-width:780px}
+.kit{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:18px;align-items:stretch}
+.kit .card{background:#fff;border-radius:20px;padding:24px}
+.kit h3{font-size:22px;font-weight:700;margin-bottom:14px}
+.kit .sw{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.kit .sw span{aspect-ratio:1;border-radius:12px;background:var(--c);border:1px solid rgba(28,60,101,.15);display:flex;flex-direction:column;justify-content:flex-end;padding:8px;font-size:11px;font-weight:600;color:var(--t,#fff);line-height:1.2}
+.kit .ty{margin-top:16px;font-size:15px}
+.kit .poses{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;align-items:end;background:#1C3C65;border-radius:20px;padding:20px}
+.kit .poses img{width:100%;height:auto;max-height:170px;object-fit:contain}
+.kit .xmas{grid-column:1/-1;background:#fff;border-radius:20px;padding:12px}
+.kit .xmas img{width:100%;display:block}
+
+/* 04 · CSI: la línea de campaña */
+.csi{background:#1E0F1C;color:#F3E9E1}
+.csi::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 55% 45% at 100% 0%,rgba(201,165,90,.14),transparent 70%)}
+.csi .wrap{position:relative}
+.csi .rotulo .num{color:#C9A55A}
+.csi-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,4vw,56px);align-items:start}
+.csi-grid .intro{margin:26px 0 34px;color:rgba(243,233,225,.82)}
+.csi-reels{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.csi-arts{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.csi-arts .big{grid-column:1/-1}
+.csi-arts img{aspect-ratio:4/5;object-fit:cover}
+
+/* 05 · The Coffee: luz de día */
+.tc5{background:#F3EEE6;color:#24201C}
+.tc5 .rotulo .num{color:#8A6A3A}
+.tc-top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,4vw,64px);align-items:end;margin-bottom:clamp(36px,5vw,56px)}
+.mosaic{display:grid;grid-template-columns:repeat(12,1fr);gap:16px}
+.mosaic .w{grid-column:span 8}.mosaic .v{grid-column:span 4;grid-row:span 2}
+.mosaic .r{grid-column:span 4}.mosaic .r2{grid-column:span 4}
+.mosaic .w img{aspect-ratio:16/10;object-fit:cover}
+.mosaic .r img,.mosaic .r2 img{aspect-ratio:4/3;object-fit:cover}
+.mosaic .v video{aspect-ratio:auto;height:100%;min-height:100%}
+.mosaic .v{display:flex;flex-direction:column}.mosaic .v video{flex:1}
+.advice{display:grid;grid-template-columns:repeat(2,1fr);gap:0 48px;margin-top:8px}
+.advice div{padding:22px 0;border-top:1px solid rgba(36,32,28,.16)}
+.advice b{display:block;font-size:22px;font-weight:600;margin-bottom:6px}
+.advice p{font-weight:300;color:#4B443D}
+.pauta9{display:grid;grid-template-columns:minmax(0,1.2fr) repeat(3,minmax(0,1fr));gap:16px;align-items:end}
+.pauta9 .num{align-self:stretch;background:#24201C;color:#F3EEE6;border-radius:16px;padding:28px;display:flex;flex-direction:column;justify-content:space-between;gap:24px}
+.pauta9 .num strong{font-size:clamp(48px,6vw,84px);line-height:.9;font-weight:800;color:#E5C88E}
+.pauta9 .num p{font-weight:300;font-size:16px}
+.pauta9 .fig img{aspect-ratio:4/5;object-fit:cover}
+
+/* 06 · eventos: solo palabras */
+.ev{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 56px;margin-top:clamp(36px,5vw,56px)}
+.ev article{padding:30px 0;border-top:1px solid var(--line)}
+.ev .k{font-size:12px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--gold)}
+.ev h3{font-size:clamp(26px,3vw,38px);line-height:1.05;margin:10px 0 12px}
+.ev p{color:var(--mute);font-weight:300}
+.ev p b{color:var(--fg);font-weight:500}
+.ev .lead{grid-column:1/-1}
+.ev .lead h3{font-size:clamp(34px,4.6vw,60px)}
+.ev .lead p{max-width:44em;font-size:18px}
+.ev .mini h3{font-size:24px}
+
+.xp{grid-template-columns:1fr 1fr;column-gap:40px}
+.win{border:1px solid var(--line);border-radius:20px;overflow:hidden;background:var(--surface);color:var(--fg)}
+.book-bar{display:flex;align-items:center;gap:14px;padding:12px 18px;background:rgba(14,13,22,.35);font-size:12px;letter-spacing:.2em;text-transform:uppercase;font-weight:500}
+.dots{display:flex;gap:7px}.dots i{width:10px;height:10px;border-radius:50%;background:rgba(255,255,255,.35);display:block}
+.apps-grid{list-style:none;margin:0;padding:28px;display:grid;grid-template-columns:repeat(6,1fr);gap:22px 12px}
+.apps-grid li{display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center;font-size:13px;color:var(--mute)}
+.apps-grid svg,.apps-grid .glyph{width:64px;height:64px;padding:16px;border-radius:16px;background:var(--bg);border:1px solid var(--line);fill:var(--gold);display:grid;place-items:center}
+.apps-grid .glyph{font-weight:800;font-size:20px;color:var(--gold);padding:0;letter-spacing:-.02em}
+
+@media (max-width:900px){
+  .about-top,.gmc-top,.mcs-top,.ha-top,.csi-grid,.tc-top,.kit,.gmc-arts{grid-template-columns:1fr}
+  .does li{grid-template-columns:44px 1fr;gap:8px 14px}.does li p{grid-column:2}
+  .gmc-row{grid-template-columns:repeat(2,1fr)}.gmc-row .fig:last-child{grid-column:1/-1;max-width:360px}
+  .gmc-arts .fig:last-child{max-width:360px}
+  .mcs-row{grid-template-columns:repeat(2,1fr)}
+  .sheet{grid-auto-flow:column;grid-auto-columns:42%;grid-template-columns:none;overflow-x:auto;scroll-snap-type:x mandatory}.sheet img{scroll-snap-align:start}
+  .desk{grid-template-columns:1fr}.desk .bx,.desk .cards,.desk .stk{grid-column:1}.desk .stk{max-width:150px}
+  .ha-arti{min-height:340px}.ha-arts{grid-template-columns:repeat(2,1fr)}.ha-arts .fig:first-child{grid-column:1/-1;max-width:420px}
+  .ha-reels{grid-template-columns:repeat(2,1fr)}.ha-reels .fig:last-child{display:none}
+  .kit .poses{padding:12px;gap:2px}
+  .mosaic{grid-template-columns:1fr 1fr}.mosaic .w{grid-column:1/-1}.mosaic .v{grid-column:1;grid-row:auto}.mosaic .r,.mosaic .r2{grid-column:2}.mosaic .r2{grid-column:1/-1}
+  .advice{grid-template-columns:1fr}
+  .pauta9{grid-template-columns:repeat(3,1fr)}.pauta9 .num{grid-column:1/-1}
+  .ev{grid-template-columns:1fr}
+  .xp{grid-template-columns:1fr}
+  .apps-grid{grid-template-columns:repeat(3,1fr);padding:20px 12px}
+  .apps-grid svg,.apps-grid .glyph{width:54px;height:54px;padding:13px}
+  .strip{grid-auto-columns:72%}
+  .cap{flex-direction:column;gap:2px}
+}
+/* HA: artes a la izquierda, línea gráfica a la derecha */
+.ha-mid{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:18px;margin-top:clamp(44px,5vw,64px);align-items:start}
+.ha-mid .ha-arts{margin-top:0;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr)}
+.ha-mid .ha-arts .tall{grid-row:span 2}
+.ha-mid .ha-arts .tall img{aspect-ratio:9/16;object-position:center}
+.ha-mid .kit{grid-template-columns:1fr;gap:18px}
+@media (max-width:900px){.ha-mid{grid-template-columns:1fr}.ha-mid .ha-arts{grid-template-columns:1fr 1fr}.ha-mid .ha-arts .tall{grid-row:auto;grid-column:1/-1;max-width:none}.ha-mid .ha-arts .tall img{aspect-ratio:4/5;object-position:top}}
+
+
+figcaption.cap{color:inherit}
+.gmc-top{grid-template-columns:1fr minmax(0,320px);align-items:center}
+.pauta9 .num strong{font-size:clamp(44px,5vw,66px)}
+.ha-top{align-items:stretch}
+.ha-top .ha-reels{margin-top:34px;max-width:none}
+.ev .full{grid-column:1/-1}
+.gmc-row .fig:last-child{align-self:center}
+@media (max-width:900px){.ha-top .ha-reels .fig:last-child{display:block}.ha-top .ha-reels{grid-template-columns:repeat(3,1fr);gap:10px}}
+@media (max-width:900px){.gmc-top{grid-template-columns:1fr}.gmc-top .fig{max-width:300px}}
+
+.gmc-row{align-items:stretch}.gmc-row .fig:last-child{align-self:auto}
+.gmc-row .ig-card img{aspect-ratio:4/5;object-position:center 30%}
+.ig-card .play i.a::after{border:0;width:14px;height:14px;margin:0;background:none;box-shadow:inset 0 0 0 2px #050B2A;border-radius:3px}
+.ha-arti{place-items:center}.ha-arti>img.arti{margin:64px auto 28px}
+.csi-grid{grid-template-columns:minmax(0,1fr) minmax(0,1.05fr)}
+.csi-right .strip.s2{grid-auto-columns:calc(50% - 7px)}
+.csi-arts3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.pauta9 .num{justify-content:center;gap:22px}
+.kpi strong{display:block;font-size:clamp(34px,3.6vw,48px);line-height:1;font-weight:800;color:#E5C88E}
+.kpi p{font-size:15px;font-weight:300;margin-top:4px}
+@media (max-width:900px){.gmc-row{grid-template-columns:1fr 1fr 1fr;gap:10px}.gmc-row .fig:last-child{grid-column:auto;max-width:none}.ig-card .play{font-size:0;inset:auto 8px 8px 8px}.ig-card .play i{width:34px;height:34px}.csi-right .strip.s2{grid-auto-columns:72%}.csi-arts3{grid-template-columns:repeat(3,1fr);gap:8px}.pauta9 .num{flex-direction:row;flex-wrap:wrap;justify-content:space-between}}
+
+.gmc-row .ig-card{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14)}
+.gmc-row .ig-card img{filter:none;border-radius:16px 16px 0 0}
+.gmc-row .ig-card:hover img{filter:brightness(1.08)}
+.gmc-row .ig-card .play{position:static;padding:12px 14px;font-size:14px}
+.gmc-row .ig-card .play i{width:30px;height:30px}
+.gmc-row .ig-card .play i::after{border-left-width:9px;border-top-width:6px;border-bottom-width:6px;margin-left:2px}
+.gmc-row .ig-card .play i.a::after{width:10px;height:10px}
+.csi-right .strip.s2{grid-auto-columns:78%}
+.kpi strong{font-size:clamp(30px,3vw,42px)}
+@media (max-width:900px){.gmc-row .ig-card .play{font-size:12px;padding:8px}.gmc-row .ig-card .play i{width:24px;height:24px}}
+
+.about-top{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);align-items:center}
+.about-photo{margin:0;border-radius:24px;overflow:hidden;box-shadow:0 40px 80px rgba(90,79,176,.35)}
+.about-photo img{width:100%;aspect-ratio:4/5;object-fit:cover;display:block}
+.about-txt{display:flex;flex-direction:column;gap:28px}
+.about-txt .about-side{padding-top:0}
+@media (max-width:900px){.about-photo{max-width:420px}}
+.gmc-row{grid-template-columns:repeat(4,1fr)}@media (max-width:900px){.gmc-row{grid-template-columns:1fr 1fr;gap:12px}.gmc-row .ig-card .play{font-size:12px}}
+
+.csi-arts3{grid-template-columns:1fr 1fr .62fr;align-items:end}
+.pauta9{grid-template-columns:repeat(4,minmax(0,1fr));align-items:start}
+.pauta9 .num{align-self:start;aspect-ratio:4/5;padding:24px;gap:14px;justify-content:space-between;overflow:hidden}
+.pauta9 .num .kpi strong{font-size:clamp(26px,2.6vw,38px);white-space:nowrap;line-height:1}
+.pauta9 .num .kpi p{font-size:14px;margin-top:4px}
+.foot2{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:clamp(32px,5vw,72px);align-items:center}
+.foot-photo{margin:0;border-radius:24px;overflow:hidden;box-shadow:0 40px 80px rgba(90,79,176,.35);max-width:400px;justify-self:end;width:100%}
+.foot-photo img{width:100%;aspect-ratio:4/5;object-fit:cover;display:block}
+@media (max-width:900px){.foot2{grid-template-columns:1fr}.foot-photo{justify-self:start;max-width:360px}.pauta9{grid-template-columns:repeat(3,1fr)}.pauta9 .num{grid-column:1/-1;aspect-ratio:auto}.csi-arts3{grid-template-columns:1fr 1fr .62fr}}
+</style>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-claude" viewBox="0 0 24 24"><path d="m4.7144 15.9555 4.7174-2.6471.079-.2307-.079-.1275h-.2307l-.7893-.0486-2.6956-.0729-2.3375-.0971-2.2646-.1214-.5707-.1215-.5343-.7042.0546-.3522.4797-.3218.686.0608 1.5179.1032 2.2767.1578 1.6514.0972 2.4468.255h.3886l.0546-.1579-.1336-.0971-.1032-.0972L6.973 9.8356l-2.55-1.6879-1.3356-.9714-.7225-.4918-.3643-.4614-.1578-1.0078.6557-.7225.8803.0607.2246.0607.8925.686 1.9064 1.4754 2.4893 1.8336.3643.3035.1457-.1032.0182-.0728-.164-.2733-1.3539-2.4467-1.445-2.4893-.6435-1.032-.17-.6194c-.0607-.255-.1032-.4674-.1032-.7285L6.287.1335 6.6997 0l.9957.1336.419.3642.6192 1.4147 1.0018 2.2282 1.5543 3.0296.4553.8985.2429.8318.091.255h.1579v-.1457l.1275-1.706.2368-2.0947.2307-2.6957.0789-.7589.3764-.9107.7468-.4918.5828.2793.4797.686-.0668.4433-.2853 1.8517-.5586 2.9021-.3643 1.9429h.2125l.2429-.2429.9835-1.3053 1.6514-2.0643.7286-.8196.85-.9046.5464-.4311h1.0321l.759 1.1293-.34 1.1657-1.0625 1.3478-.8804 1.1414-1.2628 1.7-.7893 1.36.0729.1093.1882-.0183 2.8535-.607 1.5421-.2794 1.8396-.3157.8318.3886.091.3946-.3278.8075-1.967.4857-2.3072.4614-3.4364.8136-.0425.0304.0486.0607 1.5482.1457.6618.0364h1.621l3.0175.2247.7892.522.4736.6376-.079.4857-1.2142.6193-1.6393-.3886-3.825-.9107-1.3113-.3279h-.1822v.1093l1.0929 1.0686 2.0035 1.8092 2.5075 2.3314.1275.5768-.3218.4554-.34-.0486-2.2039-1.6575-.85-.7468-1.9246-1.621h-.1275v.17l.4432.6496 2.3436 3.5214.1214 1.0807-.17.3521-.6071.2125-.6679-.1214-1.3721-1.9246L14.38 17.959l-1.1414-1.9428-.1397.079-.674 7.2552-.3156.3703-.7286.2793-.6071-.4614-.3218-.7468.3218-1.4753.3886-1.9246.3157-1.53.2853-1.9004.17-.6314-.0121-.0425-.1397.0182-1.4328 1.9672-2.1796 2.9446-1.7243 1.8456-.4128.164-.7164-.3704.0667-.6618.4008-.5889 2.386-3.0357 1.4389-1.882.929-1.0868-.0062-.1579h-.0546l-6.3385 4.1164-1.1293.1457-.4857-.4554.0608-.7467.2307-.2429 1.9064-1.3114Z"/></symbol><symbol id="i-meta" viewBox="0 0 24 24"><path d="M6.915 4.03c-1.968 0-3.683 1.28-4.871 3.113C.704 9.208 0 11.883 0 14.449c0 .706.07 1.369.21 1.973a6.624 6.624 0 0 0 .265.86 5.297 5.297 0 0 0 .371.761c.696 1.159 1.818 1.927 3.593 1.927 1.497 0 2.633-.671 3.965-2.444.76-1.012 1.144-1.626 2.663-4.32l.756-1.339.186-.325c.061.1.121.196.183.3l2.152 3.595c.724 1.21 1.665 2.556 2.47 3.314 1.046.987 1.992 1.22 3.06 1.22 1.075 0 1.876-.355 2.455-.843a3.743 3.743 0 0 0 .81-.973c.542-.939.861-2.127.861-3.745 0-2.72-.681-5.357-2.084-7.45-1.282-1.912-2.957-2.93-4.716-2.93-1.047 0-2.088.467-3.053 1.308-.652.57-1.257 1.29-1.82 2.05-.69-.875-1.335-1.547-1.958-2.056-1.182-.966-2.315-1.303-3.454-1.303zm10.16 2.053c1.147 0 2.188.758 2.992 1.999 1.132 1.748 1.647 4.195 1.647 6.4 0 1.548-.368 2.9-1.839 2.9-.58 0-1.027-.23-1.664-1.004-.496-.601-1.343-1.878-2.832-4.358l-.617-1.028a44.908 44.908 0 0 0-1.255-1.98c.07-.109.141-.224.211-.327 1.12-1.667 2.118-2.602 3.358-2.602zm-10.201.553c1.265 0 2.058.791 2.675 1.446.307.327.737.871 1.234 1.579l-1.02 1.566c-.757 1.163-1.882 3.017-2.837 4.338-1.191 1.649-1.81 1.817-2.486 1.817-.524 0-1.038-.237-1.383-.794-.263-.426-.464-1.13-.464-2.046 0-2.221.63-4.535 1.66-6.088.454-.687.964-1.226 1.533-1.533a2.264 2.264 0 0 1 1.088-.285z"/></symbol><symbol id="i-tiktok" viewBox="0 0 24 24"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></symbol><symbol id="i-canva" viewBox="0 0 24 24"><path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zM6.962 7.68c.754 0 1.337.549 1.405 1.2.069.583-.171 1.097-.822 1.406-.343.171-.48.172-.549.069-.034-.069 0-.137.069-.206.617-.514.617-.926.548-1.508-.034-.378-.308-.618-.583-.618-1.2 0-2.914 2.674-2.674 4.629.103.754.549 1.646 1.509 1.646.308 0 .65-.103.96-.24.5-.264.799-.47 1.097-.8-.073-.885.704-2.046 1.851-2.046.515 0 .926.205.96.583.068.514-.377.582-.514.582s-.378-.034-.378-.17c-.034-.138.309-.07.275-.378-.035-.206-.24-.274-.446-.274-.72 0-1.131.994-1.029 1.611.035.275.172.549.447.549.205 0 .514-.31.617-.755.068-.308.343-.514.583-.514.102 0 .17.034.205.171v.138c-.034.137-.137.548-.102.651 0 .069.034.171.17.171.092 0 .436-.18.777-.459.117-.59.253-1.298.253-1.357.034-.24.137-.48.617-.48.103 0 .171.034.205.171v.138l-.136.617c.445-.583 1.097-.994 1.508-.994.172 0 .309.102.309.274 0 .103 0 .274-.069.446-.137.377-.309.96-.412 1.474 0 .137.035.274.207.274.171 0 .685-.206 1.096-.754l.007-.004c-.002-.068-.007-.134-.007-.202 0-.411.035-.754.104-.994.068-.274.411-.514.617-.514.103 0 .205.069.205.171 0 .035 0 .103-.034.137-.137.446-.24.857-.24 1.269 0 .24.034.582.102.788 0 .034.035.069.07.069.068 0 .548-.445.89-1.028-.308-.206-.48-.549-.48-.96 0-.72.446-1.097.858-1.097.343 0 .617.24.617.72 0 .308-.103.65-.274.96h.102a.77.77 0 0 0 .584-.24.293.293 0 0 1 .134-.117c.335-.425.83-.74 1.41-.74.48 0 .924.205.959.582.068.515-.378.618-.515.618l-.002-.002c-.138 0-.377-.035-.377-.172 0-.137.309-.068.274-.376-.034-.206-.24-.275-.446-.275-.686 0-1.13.891-1.028 1.611.034.275.171.583.445.583.206 0 .515-.308.652-.754.068-.274.343-.514.583-.514.103 0 .17.034.205.171 0 .069 0 .206-.137.652-.17.308-.171.48-.137.617.034.274.171.48.309.583.034.034.068.102.068.102 0 .069-.034.138-.137.138-.034 0-.068 0-.103-.035-.514-.205-.72-.548-.789-.891-.205.24-.445.377-.72.377-.445 0-.89-.411-.96-.926a1.609 1.609 0 0 1 .075-.649c-.203.13-.422.203-.623.203h-.17c-.447.652-.927 1.098-1.27 1.303a.896.896 0 0 1-.377.104c-.068 0-.171-.035-.205-.104-.095-.152-.156-.392-.193-.667-.481.527-1.145.805-1.453.805-.343 0-.548-.206-.582-.55v-.376c.102-.754.377-1.2.377-1.337a.074.074 0 0 0-.069-.07c-.24 0-1.028.824-1.166 1.373l-.103.445c-.068.309-.377.515-.582.515-.103 0-.172-.035-.206-.172v-.137l.046-.233c-.435.31-.87.508-1.075.508-.308 0-.48-.172-.514-.412-.206.274-.445.412-.754.412-.352 0-.696-.24-.862-.593-.244.275-.523.553-.852.764-.48.309-1.028.549-1.68.549-.582 0-1.097-.309-1.371-.583-.412-.377-.651-.96-.686-1.509-.205-1.68.823-3.84 2.4-4.8.378-.205.755-.343 1.132-.343zm9.77 3.291c-.104 0-.172.172-.172.343 0 .274.137.583.309.755a1.74 1.74 0 0 0 .102-.583c0-.343-.137-.515-.24-.515z"/></symbol><symbol id="i-adobeaftereffects" viewBox="0 0 24 24"><path d="M8.54 10.73c-.1-.31-.19-.61-.29-.92s-.19-.6-.27-.89c-.08-.28-.15-.54-.22-.78h-.02c-.09.43-.2.86-.34 1.29-.15.48-.3.98-.46 1.48-.13.51-.29.98-.44 1.4h2.54c-.06-.21-.14-.46-.23-.72-.09-.27-.18-.56-.27-.86zm8.58-.29c-.55-.03-1.07.26-1.33.76-.12.23-.19.47-.22.72h2.109c.26 0 .45 0 .57-.01.08-.01.16-.03.23-.08v-.1c0-.13-.021-.25-.061-.37-.178-.56-.708-.94-1.298-.92zM19.75.3H4.25C1.9.3 0 2.2 0 4.55v14.9c0 2.35 1.9 4.25 4.25 4.25h15.5c2.35 0 4.25-1.9 4.25-4.25V4.55C24 2.2 22.1.3 19.75.3zm-7.04 16.511h-2.09c-.07.01-.14-.041-.16-.11l-.82-2.4H5.92l-.76 2.36c-.02.09-.1.15-.19.14H3.09c-.11 0-.14-.06-.11-.18L6.2 7.39c.03-.1.06-.19.1-.31.04-.21.06-.43.06-.65-.01-.05.03-.1.08-.11h2.59c.07 0 .12.03.13.08l3.65 10.25c.03.11.001.161-.1.161zm7.851-3.991c-.021.189-.031.33-.041.42-.01.07-.069.13-.14.13-.06 0-.17.01-.33.021-.159.02-.35.029-.579.029-.23 0-.471-.04-.73-.04h-3.17c.039.31.14.62.31.89.181.271.431.48.729.601.4.17.841.26 1.281.25.35-.011.699-.04 1.039-.11.311-.039.61-.119.891-.23.05-.039.08-.02.08.08v1.531c0 .039-.01.08-.021.119-.021.03-.04.051-.069.07-.32.14-.65.24-1 .3-.471.09-.94.13-1.42.12-.761 0-1.4-.12-1.92-.35-.49-.211-.921-.541-1.261-.95-.319-.39-.55-.83-.69-1.31-.14-.471-.209-.961-.209-1.461 0-.539.08-1.07.25-1.59.16-.5.41-.96.75-1.37.33-.4.739-.72 1.209-.95.471-.23 1.03-.31 1.67-.31.531-.01 1.06.09 1.55.31.41.18.77.45 1.05.8.26.34.47.72.601 1.14.129.4.189.81.189 1.22 0 .24-.01.45-.019.64z"/></symbol><symbol id="i-adobephotoshop" viewBox="0 0 24 24"><path d="M9.85 8.42c-.37-.15-.77-.21-1.18-.2-.26 0-.49 0-.68.01-.2-.01-.34 0-.41.01v3.36c.14.01.27.02.39.02h.53c.39 0 .78-.06 1.15-.18.32-.09.6-.28.82-.53.21-.25.31-.59.31-1.03.01-.31-.07-.62-.23-.89-.17-.26-.41-.46-.7-.57zM19.75.3H4.25C1.9.3 0 2.2 0 4.55v14.899c0 2.35 1.9 4.25 4.25 4.25h15.5c2.35 0 4.25-1.9 4.25-4.25V4.55C24 2.2 22.1.3 19.75.3zm-7.391 11.65c-.399.56-.959.98-1.609 1.22-.68.25-1.43.34-2.25.34-.24 0-.4 0-.5-.01s-.24-.01-.43-.01v3.209c.01.07-.04.131-.11.141H5.52c-.08 0-.12-.041-.12-.131V6.42c0-.07.03-.11.1-.11.17 0 .33 0 .56-.01.24-.01.49-.01.76-.02s.56-.01.87-.02c.31-.01.61-.01.91-.01.82 0 1.5.1 2.06.31.5.17.96.45 1.34.82.32.32.57.71.73 1.14.149.42.229.85.229 1.3.001.86-.199 1.57-.6 2.13zm7.091 3.89c-.28.4-.671.709-1.12.891-.49.209-1.09.318-1.811.318-.459 0-.91-.039-1.359-.129-.35-.061-.7-.17-1.02-.32-.07-.039-.121-.109-.111-.189v-1.74c0-.029.011-.07.041-.09.029-.02.06-.01.09.01.39.23.8.391 1.24.49.379.1.779.15 1.18.15.38 0 .65-.051.83-.141.16-.07.27-.24.27-.42 0-.141-.08-.27-.24-.4-.16-.129-.489-.279-.979-.471-.51-.18-.979-.42-1.42-.719-.31-.221-.569-.51-.761-.85-.159-.32-.239-.67-.229-1.021 0-.43.12-.84.341-1.21.25-.4.619-.72 1.049-.92.469-.239 1.059-.349 1.769-.349.41 0 .83.03 1.24.09.3.04.59.12.86.23.039.01.08.05.1.09.01.04.02.08.02.12v1.63c0 .04-.02.08-.05.1-.09.02-.14.02-.18 0-.3-.16-.62-.27-.96-.34-.37-.08-.74-.13-1.12-.13-.2-.01-.41.02-.601.07-.129.03-.24.1-.31.2-.05.08-.08.18-.08.27s.04.18.101.26c.09.11.209.2.34.27.229.12.47.23.709.33.541.18 1.061.43 1.541.73.33.209.6.49.789.83.16.318.24.67.23 1.029.011.471-.129.94-.389 1.331z"/></symbol><symbol id="i-adobeillustrator" viewBox="0 0 24 24"><path d="M10.53 10.73c-.1-.31-.19-.61-.29-.92-.1-.31-.19-.6-.27-.89-.08-.28-.15-.54-.22-.78h-.02c-.09.43-.2.86-.34 1.29-.15.48-.3.98-.46 1.48-.14.51-.29.98-.44 1.4h2.54c-.06-.211-.14-.46-.23-.721-.09-.269-.18-.559-.27-.859zM19.75.3H4.25C1.9.3 0 2.2 0 4.55v14.9c0 2.35 1.9 4.25 4.25 4.25h15.5c2.35 0 4.25-1.9 4.25-4.25V4.55C24 2.2 22.1.3 19.75.3zM14.7 16.83h-2.091c-.069.01-.139-.04-.159-.11l-.82-2.38H7.91l-.76 2.35c-.02.09-.1.15-.19.141H5.08c-.11 0-.14-.061-.11-.18L8.19 7.38c.03-.1.06-.21.1-.33.04-.21.06-.43.06-.65-.01-.05.03-.1.08-.11h2.59c.08 0 .12.03.13.08l3.65 10.3c.03.109 0 .16-.1.16zm3.4-.15c0 .11-.039.16-.129.16H16.01c-.1 0-.15-.061-.15-.16v-7.7c0-.1.041-.14.131-.14h1.98c.09 0 .129.05.129.14v7.7zm-.209-9.03c-.231.24-.571.37-.911.35-.33.01-.65-.12-.891-.35-.23-.25-.35-.58-.34-.92-.01-.34.12-.66.359-.89.242-.23.562-.35.892-.35.391 0 .689.12.91.35.22.24.34.56.33.89.01.34-.11.67-.349.92z"/></symbol><symbol id="i-whatsapp" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></symbol><symbol id="i-googledrive" viewBox="0 0 24 24"><path d="M12.01 1.485c-2.082 0-3.754.02-3.743.047.01.02 1.708 3.001 3.774 6.62l3.76 6.574h3.76c2.081 0 3.753-.02 3.742-.047-.005-.02-1.708-3.001-3.775-6.62l-3.76-6.574zm-4.76 1.73a789.828 789.861 0 0 0-3.63 6.319L0 15.868l1.89 3.298 1.885 3.297 3.62-6.335 3.618-6.33-1.88-3.287C8.1 4.704 7.255 3.22 7.25 3.214zm2.259 12.653-.203.348c-.114.198-.96 1.672-1.88 3.287a423.93 423.948 0 0 1-1.698 2.97c-.01.026 3.24.042 7.222.042h7.244l1.796-3.157c.992-1.734 1.85-3.23 1.906-3.323l.104-.167h-7.249z"/></symbol></svg>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-adobepremierepro" viewBox="0 0 24 24"><path d="M10.15 8.42a2.93 2.93 0 00-1.18-.2 13.9 13.9 0 00-1.09.02v3.36l.39.02h.53c.39 0 .78-.06 1.15-.18.32-.09.6-.28.82-.53.21-.25.31-.59.31-1.03a1.45 1.45 0 00-.93-1.46zM19.75.3H4.25A4.25 4.25 0 000 4.55v14.9c0 2.35 1.9 4.25 4.25 4.25h15.5c2.35 0 4.25-1.9 4.25-4.25V4.55C24 2.2 22.1.3 19.75.3zm-7.09 11.65c-.4.56-.96.98-1.61 1.22-.68.25-1.43.34-2.25.34l-.5-.01-.43-.01v3.21a.12.12 0 01-.11.14H5.82c-.08 0-.12-.04-.12-.13V6.42c0-.07.03-.11.1-.11l.56-.01.76-.02.87-.02.91-.01c.82 0 1.5.1 2.06.31.5.17.96.45 1.34.82.32.32.57.71.73 1.14.15.42.23.85.23 1.3 0 .86-.2 1.57-.6 2.13zm6.82-3.15v1.95c0 .08-.05.11-.16.11a4.35 4.35 0 00-1.92.37c-.19.09-.37.21-.51.37v5.1c0 .1-.04.14-.13.14h-1.97a.14.14 0 01-.16-.12v-5.58l-.01-.75-.02-.78c0-.23-.02-.45-.04-.68a.1.1 0 01.07-.11h1.78c.1 0 .18.07.2.16a3.03 3.03 0 01.13.92c.3-.35.67-.64 1.08-.86a3.1 3.1 0 011.52-.39c.07-.01.13.04.14.11v.04z"/></symbol></svg>
+<header class="hero">
+  <div class="wrap">
+   <div class="topbar"><img src="p/logo-horizontal.svg" alt="JC Reynaud"><span class="label">Portafolio · 2026</span></div>
+   <div class="grid">
+    <div>
+      <div class="who"><img src="p/juanca-cara.jpg" alt="Juan Carlos Herrera"><div><div class="n">Juan Carlos Herrera</div><div class="label">Juanca · San Salvador · remoto</div></div></div>
+      <h1>Estrategia que <span class="gold">se nota.</span></h1>
+      <p class="lead">Soy Juanca. Hago <b>estrategia digital</b>, contenido audiovisual, pauta y producción con IA para marcas de rubros muy distintos en El Salvador y Estados Unidos.</p>
+      <div class="pills"><span>Estrategia digital</span><span>Contenido audiovisual</span><span>Community management</span><span>Pauta en Meta</span><span>Producción con IA</span></div>
+      <div class="cta"><a class="btn" href="#marcas">Ver el trabajo</a><a class="btn ghost" href="#contacto">Contacto</a></div>
+    </div>
+    <div class="stack" aria-label="Muestra de reels">
+      <video src="v/hero/hero-gmc.mp4" poster="p/hero/hero-gmc.jpg" autoplay muted loop playsinline preload="metadata"></video>
+      <video src="v/hero/hero-coffee.mp4" poster="p/hero/hero-coffee.jpg" autoplay muted loop playsinline preload="metadata"></video>
+      <video src="v/hero/hero-hielo.mp4" poster="p/hero/hero-hielo.jpg" autoplay muted loop playsinline preload="metadata"></video>
+    </div>
+   </div>
+  </div>
+</header>
+
+<main>
+<section class="about" id="quien">
+  <div class="wrap">
+    <div class="rotulo"><span class="num">00</span><span class="label">Quién soy</span></div>
+    <div class="about-top">
+      <figure class="about-photo"><img src="p/juanca-sentado.jpg" alt="Juanca sentado bajo luz violeta" loading="lazy"></figure>
+      <div class="about-txt">
+        <h2>Ordeno lo que una marca quiere decir y lo convierto en <span class="gold">contenido que se ve.</span></h2>
+        <div class="about-side">
+        <p>Soy Juan Carlos Herrera, <b>Juanca</b>. Trabajo con marcas de rubros muy distintos en El Salvador y en Estados Unidos: una clínica en Los Ángeles, aire acondicionado solar, una productora de hielo, una clínica estética y una cafetería.</p>
+        <p>En cada una empiezo por la estrategia y termino en la pieza publicada, medida y ajustada.</p>
+      </div>
+      </div>
+    </div>
+    <ol class="does">
+      <li><span class="n">01</span><b>Estrategia digital</b><p>Qué decir, a quién y en qué canal. Calendarios, campañas y un plan para que cada publicación empuje a una visita, un mensaje o una venta.</p></li>
+      <li><span class="n">02</span><b>Contenido audiovisual</b><p>Guiones, grabación, dirección de rodajes a distancia, edición, motion y video con IA.</p></li>
+      <li><span class="n">03</span><b>Diseño de marca</b><p>Artes y carruseles, manuales de marca, mascotas e impresos para punto de venta.</p></li>
+      <li><span class="n">04</span><b>Comunidad y pauta</b><p>Publicación diaria, mensajes, respuestas y campañas en Meta con presupuesto controlado.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="chap gmc" id="marcas">
+  <div class="wrap">
+    <div class="gmc-top">
+      <div>
+        <div class="rotulo"><span class="num">01</span><span class="label">Los Ángeles, EE. UU. · Salud</span></div>
+        <h2>Gabriel Medical Center</h2>
+        <p class="intro">Clínica latina con 25 años en East L.A. Antes de que yo llegara no tenía nada en digital: <b>la acompañé en todo su proceso de digitalización</b>, y todo el contenido de sus redes lo he producido yo. Defino la estrategia, escribo los guiones, dirijo los rodajes a distancia, edito, diseño y manejo la pauta en Meta y WhatsApp.</p>
+      </div>
+      <figure class="fig"><video src="v/gmc-historia.mp4" poster="p/gmc-historia.jpg" controls playsinline preload="none"></video><figcaption class="cap">La historia del doctor<span>Reel · 1:02</span></figcaption></figure>
+    </div>
+    <div class="gmc-row">
+      <figure class="fig"><a class="ig-card" id="ig-chequeo" href="https://www.instagram.com/reel/Db1xMdlMKDY/" target="_blank" rel="noopener"><img src="p/gmc-chequeo.jpg" alt="Reel de GMC: ¿cada cuánto debes hacerte tu chequeo médico?" loading="lazy"><span class="play"><i class="v"></i>Verlo en Instagram</span></a><figcaption class="cap">¿Cada cuánto te haces tu chequeo?<span>Reel</span></figcaption></figure>
+      <figure class="fig"><a class="ig-card" id="ig-examen" href="https://www.instagram.com/reel/DfJB-jeDPvF/" target="_blank" rel="noopener"><img src="p/gmc-examen-migratorio.jpg" alt="Reel del examen médico migratorio de GMC" loading="lazy"><span class="play"><i class="v"></i>Verlo en Instagram</span></a><figcaption class="cap">Examen médico migratorio<span>Reel</span></figcaption></figure>
+      <figure class="fig"><a class="ig-card" id="ig-consulta" href="https://www.instagram.com/p/DgJitJDjgH9/" target="_blank" rel="noopener"><img src="p/gmc-consulta.jpg" alt="Arte de GMC: tu consulta con el doctor, gratis en Black Week" loading="lazy"><span class="play"><i class="a"></i>Verlo en Instagram</span></a><figcaption class="cap">Tu consulta con el doctor<span>Arte</span></figcaption></figure>
+      <figure class="fig"><a class="ig-card" id="ig-carrusel" href="https://www.instagram.com/p/DZWQtezDJDe/" target="_blank" rel="noopener"><img src="p/gmc-cuerpo-1.jpg" alt="Portada del carrusel de GMC: tu cuerpo te está avisando" loading="lazy"><span class="play"><i class="a"></i>Verlo en Instagram</span></a><figcaption class="cap">Tu cuerpo te está avisando<span>Carrusel</span></figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="chap mcs">
+  <div class="wrap">
+    <div class="mcs-top">
+      <div><div class="rotulo"><span class="num">02</span><span class="label">El Salvador · Energía solar</span></div><h2>MC Solar</h2></div>
+      <p class="intro">Aires acondicionados que funcionan con el sol. Arranqué sus redes desde cero: <b>estrategia, guiones, grabación y edición, video con IA</b>, la pauta, los mensajes automáticos y todo el material impreso para clientes y tiendas aliadas.</p>
+    </div>
+    <div class="mcs-row">
+      <figure class="fig"><video src="v/mcs-mundial.mp4" poster="p/mcs-mundial.jpg" controls playsinline preload="none"></video><figcaption class="cap">Tu negocio en el Mundial<span>Reel</span></figcaption></figure>
+      <figure class="fig"><video src="v/mcs-inversor.mp4" poster="p/mcs-inversor.jpg" controls playsinline preload="none"></video><figcaption class="cap">Nuestro aire vs. inversor<span>430 mil vistas</span></figcaption></figure>
+      <figure class="fig"><video src="v/mcs-cuotas.mp4" poster="p/mcs-cuotas.jpg" controls playsinline preload="none"></video><figcaption class="cap">Tu aire solar en cuotas<span>Reel · 0:25</span></figcaption></figure>
+      <figure class="fig"><img src="p/mcs-comprar-aire.jpg" alt="Arte de MC Solar: ¿vas a comprar aire acondicionado? Comparación aire normal y sistema MC Solar" loading="lazy"><figcaption class="cap">¿Vas a comprar aire?<span>Arte</span></figcaption></figure>
+    </div>
+    <p class="lbl">Carrusel <em>«5 señales de que tu negocio paga de más en aire» · 7 láminas, desliza</em></p>
+    <div class="strip" tabindex="0" aria-label="Carrusel de MC Solar, siete láminas">
+      <img src="p/mcs-5s-1.jpg" alt="Portada: 5 señales de que tu negocio paga de más en aire" loading="lazy">
+      <img src="p/mcs-5s-2.jpg" alt="Señal 1: tu aire trabaja de día" loading="lazy">
+      <img src="p/mcs-5s-3.jpg" alt="Señal 2: tienes 2 o más aires" loading="lazy">
+      <img src="p/mcs-5s-4.jpg" alt="Señal 3: el aire es lo que más pesa" loading="lazy">
+      <img src="p/mcs-5s-5.jpg" alt="Señal 4: vas a comprar o cambiar un aire" loading="lazy">
+      <img src="p/mcs-5s-6.jpg" alt="Señal 5: tienes techo con sol directo" loading="lazy">
+      <img src="p/mcs-5s-7.jpg" alt="Cierre: ¿marcaste 3 o más? Escríbenos" loading="lazy">
+    </div>
+    <p class="lbl">Impresos <em>brochure, tarjeta y sticker de soporte</em></p>
+    <div class="desk">
+      <figure class="fig bx"><img src="p/brochure-exterior.jpg" alt="Brochure tríptico de MC Solar, cara exterior" loading="lazy"><figcaption class="cap">Brochure tríptico<span>Exterior</span></figcaption></figure>
+      <figure class="fig bx"><img src="p/mcs-brochure-interior.jpg" alt="Brochure tríptico de MC Solar, cara interior" loading="lazy"><figcaption class="cap">Brochure tríptico<span>Interior</span></figcaption></figure>
+      <div class="cards">
+        <figure class="fig"><img src="p/mcs-tarjeta-frente.jpg" alt="Tarjeta de presentación de MC Solar, frente con nombre y contacto" loading="lazy"><figcaption class="cap">Tarjeta<span>Frente</span></figcaption></figure>
+        <figure class="fig"><img src="p/mcs-tarjeta.jpg" alt="Tarjeta de presentación de MC Solar, reverso con el logo" loading="lazy"><figcaption class="cap">Tarjeta<span>Reverso</span></figcaption></figure>
+      </div>
+      <figure class="fig stk"><img src="p/mcs-sticker.jpg" alt="Sticker de soporte técnico para los equipos de MC Solar" loading="lazy"><figcaption class="cap">Sticker<span>En el equipo</span></figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="chap ha">
+  <div class="wrap">
+    <div class="ha-top">
+      <div>
+        <div class="rotulo"><span class="num">03</span><span class="label">Antiguo Cuscatlán · Costa del Sol</span></div>
+        <h2>Hielo Ártico</h2>
+        <p class="intro">Productora de hielo con 19 años. Partí de la marca que ya existía y la llevé más lejos, y <b>construí su presencia digital desde cero</b>. El cliente quería una marca cercana para un producto que nadie piensa dos veces; la respuesta fue Arti, un cubo de hielo con gorra y botas que es <b>el repartidor</b>, no el producto. Diseñé el personaje, sus poses y la línea gráfica de cada pieza.</p>
+        <div class="ha-reels">
+          <figure class="fig"><video src="v/ha-evento-dia-del-nino.mp4" poster="p/ha-evento-dia-del-nino.jpg" controls playsinline preload="none"></video><figcaption class="cap">Día del Niño<span>Evento</span></figcaption></figure>
+          <figure class="fig"><video src="v/ha-asmr.mp4" poster="p/ha-asmr.jpg" controls playsinline preload="none"></video><figcaption class="cap">El sonido del hielo<span>Tendencia</span></figcaption></figure>
+          <figure class="fig"><video src="v/ha-como-llegar.mp4" poster="p/ha-como-llegar.jpg" controls playsinline preload="none"></video><figcaption class="cap">Cómo llegar a la planta<span>Reel</span></figcaption></figure>
+        </div>
+      </div>
+      <div class="ha-arti"><img class="ha-logo" src="p/ha-logo-blanco.svg" alt="Logo de Hielo Ártico"><img class="arti" src="p/arti-oficial.png" alt="Arti, la mascota de Hielo Ártico" loading="lazy"></div>
+    </div>
+    <div class="ha-mid">
+      <div class="ha-arts">
+        <figure class="fig tall"><img src="p/ha-c-cual.jpg" alt="Arte de Hielo Ártico: ¿qué hielo necesita tu negocio? Bloque, triturado y tubito" loading="lazy"><figcaption class="cap">¿Qué hielo necesita tu negocio?<span>Arte</span></figcaption></figure>
+        <figure class="fig"><img src="p/ha-c-hielera.jpg" alt="Carrusel de cómo armar tu hielera para que todo llegue frío" loading="lazy"><figcaption class="cap">Cómo armar tu hielera<span>Carrusel</span></figcaption></figure>
+        <figure class="fig"><img src="p/ha-c-bebidas.jpg" alt="Carrusel de bebidas salvadoreñas con hielo" loading="lazy"><figcaption class="cap">Bebidas salvadoreñas<span>Carrusel</span></figcaption></figure>
+      </div>
+      <div class="kit">
+        <div class="card">
+          <h3>Línea gráfica</h3>
+          <div class="sw">
+            <span style="--c:#1898F9">Celeste Ártico</span>
+            <span style="--c:#1C3C65">Azul Profundo</span>
+            <span style="--c:#E9F2F9;--t:#1C3C65">Hielo</span>
+            <span style="--c:#FFFFFF;--t:#1C3C65">Blanco</span>
+          </div>
+          <p class="ty"><b>Poppins</b> para titulares · Inter para texto</p>
+        </div>
+        <div class="poses">
+          <img src="p/arti-saludando.png" alt="Arti saludando" loading="lazy">
+          <img src="p/arti-cargando-bloque.png" alt="Arti cargando un bloque de hielo" loading="lazy">
+          <img src="p/arti-pala-de-triturado.png" alt="Arti con pala de hielo triturado" loading="lazy">
+          <img src="p/arti-vaso-de-tubito.png" alt="Arti ofreciendo un vaso con hielo en tubito" loading="lazy">
+          <img src="p/arti-telefono.png" alt="Arti con teléfono" loading="lazy">
+        </div>
+        <div class="xmas"><img src="p/ha-arti-navidad.jpg" alt="Arti oficial y tres versiones navideñas" loading="lazy"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="chap csi">
+  <div class="wrap">
+    <div class="csi-grid">
+      <div>
+        <div class="rotulo"><span class="num">04</span><span class="label">San Salvador · Estética</span></div>
+        <h2>CSI Clínica</h2>
+        <p class="intro">Clínica de medicina general y estética. Hago <b>reels con pacientes reales, campañas de temporada y alianzas con marcas</b> como EUPHA y Cantabria Labs, con dos líneas visuales: una clara para el día a día y otra para campañas.</p>
+        <div class="csi-reels">
+          <figure class="fig"><video src="v/csi-abue.mp4" poster="p/csi-abue.jpg" controls playsinline preload="none"></video><figcaption class="cap">Testimonio real<span>Reel</span></figcaption></figure>
+          <figure class="fig"><video src="v/csi-vacaciones.mp4" poster="p/csi-vacaciones.jpg" controls playsinline preload="none"></video><figcaption class="cap">Promos de vacaciones<span>Reel</span></figcaption></figure>
+        </div>
+      </div>
+      <div class="csi-right">
+        <p class="lbl" style="margin-top:0">Carrusel <em>Black Week · línea de campaña, desliza</em></p>
+        <div class="strip s2" tabindex="0" aria-label="Carrusel de Black Week de CSI">
+          <img src="p/csi-bw-1-portada.jpg" alt="Portada: Black Week, una semana de promociones" loading="lazy">
+          <img src="p/csi-bw-2-peelings.jpg" alt="Peelings a 20 dólares" loading="lazy">
+          <img src="p/csi-bw-3-limpieza.jpg" alt="Limpieza facial profunda a 30 dólares" loading="lazy">
+          <img src="p/csi-bw-4-radiofrecuencia.jpg" alt="Radiofrecuencia facial con sílice a 35 dólares" loading="lazy">
+          <img src="p/csi-bw-8-cierre.jpg" alt="Cierre: agenda tu cita por WhatsApp" loading="lazy">
+        </div>
+      </div>
+    </div>
+    <p class="lbl">Artes <em>línea clara</em></p>
+    <div class="csi-arts3">
+      <figure class="fig"><img class="r45" src="p/csi-kits-1-portada.jpg" alt="Giveaway: dos kits para tu piel de Cantabria Labs" loading="lazy"><figcaption class="cap">Dos kits para tu piel<span>Giveaway</span></figcaption></figure>
+      <figure class="fig"><img class="r45" src="p/csi-kits-2-kit-manchas.jpg" alt="Kit 1 del giveaway: tono uniforme y protección" loading="lazy"><figcaption class="cap">Kit 1 · Manchas<span>Giveaway</span></figcaption></figure>
+      <figure class="fig"><img class="r45" src="p/csi-glow-day.jpg" alt="Aviso de Glow Day de CSI con EUPHA" loading="lazy"><figcaption class="cap">Glow Day con EUPHA<span>Aviso</span></figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="chap tc5">
+  <div class="wrap">
+    <div class="tc-top">
+      <div><div class="rotulo"><span class="num">05</span><span class="label">Santa Tecla · Cafetería</span></div><h2>The Coffee</h2></div>
+      <p class="intro">Cafetería internacional de especialidad, recién abierta en el país. <b>Asesoro su marketing y monto su pauta</b> para la tienda y PedidosYa, y produzco piezas puntuales y la cobertura de sus encuentros con la comunidad.</p>
+    </div>
+    <div class="mosaic">
+      <figure class="fig w"><img src="p/tc-wellness-03.jpg" alt="Encuentro de wellness y pilates en la terraza de The Coffee" loading="lazy"><figcaption class="cap">Encuentro wellness<span>Cobertura</span></figcaption></figure>
+      <figure class="fig v"><video src="v/tc-desayunos.mp4" poster="p/tc-desayunos.jpg" controls playsinline preload="none"></video><figcaption class="cap">Desayunos con influencers<span>Lanzamiento</span></figcaption></figure>
+      <figure class="fig r"><img src="p/tc-runners-grupo.jpg" alt="Encuentro de runners en The Coffee" loading="lazy"><figcaption class="cap">Encuentro de runners<span>Cobertura</span></figcaption></figure>
+      <figure class="fig r2"><img src="p/tc-wellness-07.jpg" alt="Clase de pilates del encuentro wellness" loading="lazy"><figcaption class="cap">Clase de pilates<span>Cobertura</span></figcaption></figure>
+    </div>
+    <p class="lbl">Asesoría</p>
+    <div class="advice">
+      <div><b>A quién le hablamos</b><p>Definimos el público de la tienda y el tono de la marca antes de publicar la primera pieza.</p></div>
+      <div><b>Un trabajo para cada canal</b><p>Instagram para descubrir, Google Maps para llegar y PedidosYa para pedir desde casa.</p></div>
+      <div><b>Conocer, probar, volver</b><p>El recorrido del cliente, con una acción concreta para cada paso.</p></div>
+      <div><b>Comunidad</b><p>Encuentros con runners, wellness e influencers para que la gente llegue por algo más que el café.</p></div>
+    </div>
+    <p class="lbl">Pauta en Meta</p>
+    <div class="pauta9">
+      <div class="num"><div class="kpi"><strong>6</strong><p>campañas en su primer mes</p></div><div class="kpi"><strong>+275 mil</strong><p>personas alcanzadas</p></div><div class="kpi"><strong>&lt; $150</strong><p>de inversión total</p></div></div>
+      <figure class="fig"><img src="p/tc-ad-bebidas.jpg" alt="Anuncio de bebidas de autor" loading="lazy"><figcaption class="cap">Bebidas de autor<span>Anuncio</span></figcaption></figure>
+      <figure class="fig"><img src="p/tc-ad-brunch.jpg" alt="Anuncio de brunch todo el día" loading="lazy"><figcaption class="cap">Brunch all day<span>Anuncio</span></figcaption></figure>
+      <figure class="fig"><img src="p/tc-ad-delivery.jpg" alt="Anuncio de delivery por PedidosYa" loading="lazy"><figcaption class="cap">PedidosYa<span>Anuncio</span></figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="chap" id="eventos">
+  <div class="wrap">
+    <div class="rotulo"><span class="num">06</span><span class="label">Imagina Showmarketing · 2019 – hoy</span></div>
+    <h2>Eventos y proyectos especiales</h2>
+    <div class="ev">
+      <article class="lead"><span class="k">Project manager · 4 años</span><h3>La Carrera de Runners</h3><p>Llevo la carrera de punta a punta: inscripciones y ventas, cotizaciones, patrocinadores y sus cortesías, camisas, kits y chips de tiempo, la entrega de kits a miles de corredores, aforos, el día de la carrera y la liquidación final. Este año fue la <b>9ª edición</b>.</p></article>
+      <article><span class="k">Project manager</span><h3>Plan ₿ de Tether</h3><p>Coordiné el evento de Tether en El Salvador: planificación, proveedores, horarios, puntos de seguridad, montaje y operación en sitio hasta el cierre.</p></article>
+      <article><span class="k">Estrategia</span><h3>Activaciones e investigación</h3><p>Para <b>Crossroads</b> y el programa <b>UpSkilling de Academia Europea</b> hice investigación de mercado y benchmark de competencia, armé propuestas de campaña y asesoré la estrategia.</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="chap">
+  <div class="wrap">
+    <div class="rotulo"><span class="num">07</span><span class="label">Experiencia</span></div><div class="rule"></div>
+    <div class="list xp">
+      <div class="item"><span class="label">2025 – hoy</span><div><b>Estratega digital y community manager</b><p>Freelance para GMC, MC Solar, Hielo Ártico, CSI y The Coffee.</p></div></div>
+      <div class="item"><span class="label">2019 – hoy</span><div><b>Eventos y proyectos especiales</b><p>Imagina Showmarketing. Project manager de La Carrera de Runners y de Plan ₿ de Tether.</p></div></div>
+      <div class="item"><span class="label">2025</span><div><b>Jefe de mercadeo</b><p>Motoxperts: UM, Zontes y GoEverest.</p></div></div>
+      <div class="item"><span class="label">Educación</span><div><b>Comunicación y Estrategia Digital</b><p>Escuela Mónica Herrera. Egresado.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="chap" style="padding-top:0">
+  <div class="wrap">
+    <div class="rotulo"><span class="num">08</span><span class="label">Herramientas</span></div><div class="rule"></div>
+    <div class="win" aria-label="Herramientas con las que trabajo">
+      <div class="book-bar"><span class="dots"><i></i><i></i><i></i></span><span>Mi escritorio</span></div>
+      <ul class="apps-grid">
+        <li><svg><use href="#i-claude"/></svg><span>Claude</span></li>
+        <li><svg><use href="#i-meta"/></svg><span>Meta Business Suite</span></li>
+        <li><svg><use href="#i-meta"/></svg><span>Ads Manager</span></li>
+        <li><b class="glyph">Cc</b><span>CapCut</span></li>
+        <li><svg><use href="#i-adobeaftereffects"/></svg><span>After Effects</span></li>
+        <li><svg><use href="#i-adobephotoshop"/></svg><span>Photoshop</span></li>
+        <li><svg><use href="#i-adobeillustrator"/></svg><span>Illustrator</span></li>
+        <li><b class="glyph">Hf</b><span>Higgsfield</span></li>
+        <li><svg><use href="#i-canva"/></svg><span>Canva</span></li>
+        <li><svg><use href="#i-tiktok"/></svg><span>TikTok Studio</span></li>
+        <li><svg><use href="#i-whatsapp"/></svg><span>WhatsApp Business</span></li>
+        <li><svg><use href="#i-adobepremierepro"/></svg><span>Premiere Pro</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+</main>
+
+
+<footer id="contacto">
+  <div class="wrap foot2"><div class="foot-txt">
+    <img class="mono" src="p/monograma.svg" alt="">
+    <h2>Hablemos<span class="gold">.</span></h2>
+    <p class="firma">Juanca · JC Reynaud</p>
+    <div class="contact">
+      <div><span class="label">WhatsApp</span><span>+503 6200 6218</span></div>
+      <div><span class="label">Correo</span><span>hello@jcreynaud.com</span></div>
+      <div><span class="label">LinkedIn</span><a href="https://www.linkedin.com/in/juancahr/" target="_blank" rel="noopener">linkedin.com/in/juancahr</a></div>
+    </div>
+    <div class="cta"><button class="btn" id="copy" type="button">Copiar número</button></div>
+  </div><figure class="foot-photo"><img src="p/juanca-encuadre.jpg" alt="Juanca encuadrando con las manos, con luz violeta" loading="lazy"></figure></div>
+</footer>
+<script>
+document.getElementById('copy').addEventListener('click',function(e){
+  var b=e.currentTarget;
+  try{navigator.clipboard.writeText('+50362006218').then(function(){b.textContent='Número copiado'},function(){b.textContent='+503 6200 6218'})}catch(err){b.textContent='+503 6200 6218'}
+});
+// play one inline video at a time
+document.querySelectorAll('video[controls]').forEach(function(v){v.addEventListener('play',function(){document.querySelectorAll('video[controls]').forEach(function(o){if(o!==v)o.pause()})})});
+</script>
